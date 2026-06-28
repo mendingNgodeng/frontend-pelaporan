@@ -11,8 +11,24 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Aplikasi membutuhkan akses galeri untuk memilih foto laporan.",
+          "cameraPermission": "Aplikasi membutuhkan akses kamera untuk mengambil foto laporan.",
+          "microphonePermission": false
+        }
+      ]
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Aplikasi membutuhkan lokasi untuk menyimpan koordinat laporan.",
+        "NSCameraUsageDescription": "Aplikasi membutuhkan kamera untuk mengambil foto laporan.",
+        "NSPhotoLibraryUsageDescription": "Aplikasi membutuhkan galeri untuk memilih foto laporan."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -21,7 +37,12 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
